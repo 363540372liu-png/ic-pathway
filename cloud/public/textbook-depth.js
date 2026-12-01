@@ -47,14 +47,14 @@
         "kind": "answer",
         "type": "动笔推导",
         "revision": 2,
-        "prompt": "把开关规则写成四行输出：a/b=00、01、10、11。",
+        "prompt": "按 a/b = 00、01、10、11 的顺序，写出对应的 4 个灯状态（可用逗号、空格或换行分隔，例如 0,0,0,1）。",
         "accepted": [
           "0,0,0,1"
         ],
-        "explain": "只有两个开关都为1灯才亮。",
+        "explain": "规则要求“两个开关都打开灯才亮”，所以前三种（00、01、10）灯都是 0，只有 11 时灯为 1。",
         "objective": "知道每课怎样学，核心主线在哪里结束",
         "reviewSection": "study-concept",
-        "hint": "一行只处理一种开关位置。先写两只都关着的一行，再只拨动右边的开关。",
+        "hint": "逐组检查有没有开关还关着：00 都没开，01 左边关着，10 右边关着，只有 11 两个都开了。",
         "objectiveId": "orientation-task-2"
       }
     ],
@@ -110,26 +110,26 @@
           "255"
         ],
         "correct": 2,
-        "explain": "2^8-1=255。",
+        "explain": "8 位共有 2⁸ = 256 种组合，因为 0000_0000 占掉了 0，所以最大值是 256 - 1 = 255。",
         "kind": "choice",
         "revision": 2,
         "objective": "读懂定宽二/十/十六进制常量",
         "reviewSection": "study-concept",
-        "hint": "不要用“有16种组合”推出最大值16；0也占一种。",
+        "hint": "先算 2⁸ = 256 种组合，别忘了 0 占了第一个编号，最大值要减 1。",
         "objectiveId": "numbers-task-1"
       },
       {
         "kind": "answer",
         "type": "动笔推导",
         "revision": 2,
-        "prompt": "把十进制13写成四位二进制，不加进制前缀。",
+        "prompt": "把十进制 13 写成 4 位二进制（直接填 4 个 0/1，不加 4'b 前缀）。",
         "accepted": [
           "1101"
         ],
-        "explain": "8+4+1=13。",
+        "explain": "按 8、4、2、1 凑数：13 = 8 + 4 + 0 + 1，所以 4 位二进制是 1101。",
         "objective": "手算位权、最大值与截断",
         "reviewSection": "study-concept",
-        "hint": "不要用“有16种组合”推出最大值16；0也占一种。",
+        "hint": "从左到右按位权 8、4、2、1 凑 13：先拿 8 剩 5，再拿 4 剩 1，2 放不下写 0，最后拿 1。",
         "objectiveId": "numbers-task-2"
       }
     ],
@@ -180,33 +180,33 @@
     "exercises": [
       {
         "type": "先预测",
-        "prompt": "1与0的异或结果？",
+        "prompt": "1 与 0 的异或（XOR）结果是多少？",
         "options": [
           "X",
           "1",
           "0"
         ],
         "correct": 1,
-        "explain": "两输入不同。",
+        "explain": "异或门专门“找不同”：1 和 0 不一样，所以输出 1。",
         "kind": "choice",
         "revision": 2,
         "objective": "列全两个输入的四种组合",
         "reviewSection": "study-concept",
-        "hint": "本课只讨论单比特；多位信号的逐位与和逻辑与会在运算符课区分。",
+        "hint": "想想异或门的口诀：“不同为 1，相同为 0”。1 和 0 相同还是不同？",
         "objectiveId": "logic-gates-task-1"
       },
       {
         "kind": "answer",
         "type": "动笔推导",
         "revision": 2,
-        "prompt": "依次输入00、01、10、11，填写异或的四个输出。",
+        "prompt": "依次输入 00、01、10、11，填写异或门（XOR）的四个输出（可用逗号或空格分隔）。",
         "accepted": [
           "0,1,1,0"
         ],
-        "explain": "不同为1，相同为0。",
+        "explain": "00 和 11 两个输入相同，输出 0；01 和 10 两个输入不同，输出 1。",
         "objective": "区分与、或、非和异或",
         "reviewSection": "study-concept",
-        "hint": "本课只讨论单比特；多位信号的逐位与和逻辑与会在运算符课区分。",
+        "hint": "逐组判断两位一不一样：00 一样→0，01 不一样→1，10 不一样→1，11 一样→0。",
         "objectiveId": "logic-gates-task-2"
       }
     ],
@@ -256,33 +256,33 @@
     "exercises": [
       {
         "type": "先预测",
-        "prompt": "en=1,a=10时y？",
+        "prompt": "当总开关 en=1、两位地址 a=10 时，4 位译码输出 y[3:0] 是哪一个？",
         "options": [
           "4'b0100",
           "4'b0010",
           "4'b1010"
         ],
         "correct": 0,
-        "explain": "编号2选择第2位。",
+        "explain": "二进制 10 等于十进制 2；四盏灯从左到右按 3、2、1、0 排列，点亮 2 号灯就是 4'b0100。",
         "kind": "choice",
         "revision": 2,
         "objective": "从真值表写出译码器",
         "reviewSection": "study-concept",
-        "hint": "漏掉en，地址10时即使en=0仍点亮输出2。这里先读逻辑式，不要求尚未讲解的移位或条件运算符。",
+        "hint": "先把二进制地址 10 换算成十进制编号（2），再从右往左数第 0、1、2、3 位，把第 2 位置 1。",
         "objectiveId": "boolean-decoder-task-1"
       },
       {
         "kind": "answer",
         "type": "动笔推导",
         "revision": 2,
-        "prompt": "en=1，地址依次00、01、10、11，填写4位译码输出。",
+        "prompt": "en=1，地址依次为 00、01、10、11 时，填写对应的 4 组 4 位译码输出（可用逗号或空格分隔）。",
         "accepted": [
           "0001,0010,0100,1000"
         ],
-        "explain": "地址n只点亮输出位n。",
+        "explain": "地址 0、1、2、3 分别只点亮第 0、1、2、3 盏灯，也就是 0001、0010、0100、1000（独热码）。",
         "objective": "用德摩根律验证等价表达式",
         "reviewSection": "study-concept",
-        "hint": "漏掉en，地址10时即使en=0仍点亮输出2。这里先读逻辑式，不要求尚未讲解的移位或条件运算符。",
+        "hint": "四盏灯从左到右编号为 3、2、1、0：地址 00 点亮最右边的 0 号灯（0001），随后依次左移一格。",
         "objectiveId": "boolean-decoder-task-2"
       }
     ],
@@ -331,19 +331,19 @@
           "组合功能不变"
         ],
         "correct": 2,
-        "explain": "它们描述同时存在的门电路，不是按源码先后运行的程序。",
+        "explain": "它们描述同时通电的两份门电路，不是按代码顺序排队运行的程序。",
         "kind": "choice",
         "revision": 2,
         "objective": "把两条assign理解成并行电路",
         "reviewSection": "study-concept",
-        "hint": "不要把 HDL 当作普通程序从第一行一直运行到最后一行。",
+        "hint": "想象在白纸上画两块独立的电路图：先画上面的还是先画下面的，焊出来的电路有区别吗？",
         "objectiveId": "mindset-task-1"
       },
       {
         "kind": "fill",
         "type": "逻辑式补全",
         "revision": 3,
-        "prompt": "不用写模块：两个一位开关必须同时为1才亮，选择与运算符填入关系式。",
+        "prompt": "不用写模块：两个一位开关必须同时为 1 才亮，填入表示“与”的运算符。",
         "template": "y = a ___ b   // 与门逻辑式",
         "blanks": [
           {
@@ -353,15 +353,15 @@
             ]
           }
         ],
-        "explain": "逻辑关系是逐位与；此处不要求完整模块。",
+        "explain": "Verilog 里用 & 表示逐位与（AND）；这里先熟悉运算符，还不需要写完整模块。",
         "objective": "区分组合关系和保存状态",
         "reviewSection": "study-code",
-        "hint": "不要把 HDL 当作普通程序从第一行一直运行到最后一行。",
+        "hint": "回忆第 3 课的符号对照：与（AND）对应 &，或（OR）对应 |，异或（XOR）对应 ^。",
         "objectiveId": "mindset-task-2"
       },
       {
         "type": "解释与应用",
-        "prompt": "画出y=a&b、z=a|b的两路电路，并写所有输入对应的(y,z)。",
+        "prompt": "画出 y=a&b、z=a|b 的两路电路，并写出四组输入对应的 (y,z)。",
         "starter": "00→\n01→\n10→\n11→",
         "solution": "00→00；01→01；10→01；11→11。",
         "kind": "analysis",
@@ -372,24 +372,24 @@
         ],
         "objective": "区分组合关系和保存状态",
         "reviewSection": "study-concept",
-        "hint": "不要把 HDL 当作普通程序从第一行一直运行到最后一行。",
+        "hint": "每一行分别算两件事：第一位写 a&b（两个都 1 才 1），第二位写 a|b（至少一个 1 就 1）。",
         "objectiveId": "mindset-task-3"
       },
       {
         "type": "情境分析",
-        "prompt": "a=1，b从0到1，两输出从什么变成什么？",
+        "prompt": "保持 a=1，把 b 从 0 拨到 1，两路输出 (y, z) 从什么变成什么？",
         "options": [
           "必须等时钟",
           "(0,1)到(1,1)",
           "(1,0)到(1,1)"
         ],
         "correct": 1,
-        "explain": "都是组合关系。",
+        "explain": "与门和或门都是组合电路，不需要时钟：a=1,b=0 时 (y,z)=(0,1)；b 变 1 后立刻变成 (1,1)。",
         "kind": "choice",
         "revision": 2,
         "objective": "区分组合关系和保存状态",
         "reviewSection": "study-concept",
-        "hint": "不要把 HDL 当作普通程序从第一行一直运行到最后一行。",
+        "hint": "先算 a=1,b=0 时的 (y,z)，再算 a=1,b=1 时的 (y,z)；组合逻辑不需要等时钟。",
         "objectiveId": "mindset-task-4"
       }
     ],
@@ -439,30 +439,30 @@
     "exercises": [
       {
         "type": "先预测",
-        "prompt": "gate=1时D变化，透明锁存Q？",
+        "prompt": "当使能 gate=1 期间输入 D 发生变化，高有效透明锁存器的输出 Q 会怎样？",
         "options": [
           "必须等待上升沿",
           "始终0",
           "跟随D"
         ],
         "correct": 2,
-        "explain": "使能电平内透明。",
+        "explain": "高有效锁存器在 gate=1 期间像拉开帘子的窗户，输出 Q 会实时跟随输入 D 变化。",
         "kind": "choice",
         "revision": 2,
         "objective": "比较锁存器与DFF采样的时间条件。",
         "reviewSection": "study-concept",
-        "hint": "高电平持续一段时间不等于出现多个上升沿。锁存器透明窗口和DFF采样瞬间要分开判断。",
+        "hint": "回忆“带帘子的窗户”比喻：gate=1 时帘子一直拉着，外面 D 变了里面 Q 会跟着变吗？",
         "objectiveId": "storage-task-1"
       },
       {
         "kind": "answer",
         "type": "动笔推导",
         "revision": 2,
-        "prompt": "假设初始 Q=0。第二列时钟上升，第三列时钟仍高但 D 已变化。分别推算这两列的 Q，用逗号分隔。",
+        "prompt": "假设上升沿 DFF 初始 Q=0。第 2 列时钟从 0 升到 1，第 3 列时钟保持 1 但 D 变为 0。分别推算第 2、3 列的 Q（可用逗号或空格分隔）。",
         "accepted": [
           "1,1"
         ],
-        "explain": "第二次变化没有触发采样，DFF保持1。",
+        "explain": "第 2 列出现上升沿，DFF 拍下 D=1 所以 Q=1；第 3 列时钟一直为 1 没有新上升沿，快门没按，Q 稳稳保持 1。",
         "wave": {
           "signals": [
             [
@@ -495,7 +495,7 @@
         },
         "objective": "先判断有没有“保持过去”的要求。",
         "reviewSection": "study-concept",
-        "hint": "高电平持续一段时间不等于出现多个上升沿。锁存器透明窗口和DFF采样瞬间要分开判断。",
+        "hint": "逐列看 clk：第 1→2 列是 0→1（上升沿，拍下 D）；第 2→3 列是 1→1（不是上升沿，保持旧值）。",
         "objectiveId": "storage-task-2"
       }
     ],

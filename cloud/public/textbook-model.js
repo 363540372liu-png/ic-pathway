@@ -31,7 +31,17 @@ function namedInstance(v){
  for(const part of parts){const p=part.trim().match(/^\.(\w+)\s*\(\s*(\w+)\s*\)$/);if(!p||p[1] in ports)return null;ports[p[1]]=p[2];}
  return JSON.stringify([m[1],m[2],Object.entries(ports).sort(([a],[b])=>a.localeCompare(b))]);
 }
-function sameAnswer(a,b){return canonical(a)===canonical(b)||(namedInstance(a)!==null&&namedInstance(a)===namedInstance(b));}
+function listItems(v){
+ const raw=String(v??'').trim();if(!raw)return null;
+ const parts=raw.replace(/[，、；;]/g,',').split(/[\s,]+/).filter(Boolean);
+ return parts.length>=2&&parts.every(p=>/^[0-9a-zA-Z_'xXzZ]+$/.test(p))?parts.join(','):null;
+}
+function sameAnswer(a,b){
+ if(canonical(a)===canonical(b))return true;
+ if(namedInstance(a)!==null&&namedInstance(a)===namedInstance(b))return true;
+ const lb=/^[0-9a-zA-Z_'xXzZ]+(?:\s*[,，、]\s*[0-9a-zA-Z_'xXzZ]+)+$/.test(String(b??'').trim())?listItems(b):null;
+ return lb!==null&&listItems(a)===lb;
+}
 function evaluate(ex,a={}){
  if(ex.kind==='choice'||ex.options)return a.choice===ex.correct;
  if(ex.kind==='fill')return ex.blanks.every((b,i)=>b.accepted.some(x=>sameAnswer(x,a.answers?.[i])));
